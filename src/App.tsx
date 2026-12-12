@@ -14,6 +14,7 @@ const Privacidade = lazy(() => import("./pages/Privacidade.tsx"));
 const Termos = lazy(() => import("./pages/Termos.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe.tsx"));
+const SwissProgram = lazy(() => import("./pages/SwissProgram.tsx"));
 const Trabalho = lazy(() => import("./pages/Trabalho.tsx"));
 const CopsoqResponder = lazy(() => import("./pages/CopsoqResponder.tsx"));
 const WellnessResponder = lazy(() => import("./pages/WellnessResponder.tsx"));
@@ -66,6 +67,10 @@ const App = () => (
               <Route path="/privacidade" element={<Privacidade />} />
               <Route path="/termos" element={<Termos />} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />
+              <Route path="/schweiz" element={<SwissProgram />} />
+              <Route path="/suisse" element={<SwissProgram />} />
+              <Route path="/schweiz/privacy" element={<SwissProgram />} />
+              <Route path="/suisse/privacy" element={<SwissProgram />} />
               <Route path="/trabalho" element={<Trabalho />} />
               <Route path="/trabalho/r/:slug" element={<CopsoqResponder />} />
               <Route path="/w/:token/:wave" element={<WellnessResponder />} />

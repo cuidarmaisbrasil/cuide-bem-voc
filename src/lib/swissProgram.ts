@@ -1,0 +1,16 @@
+import { z } from 'zod';
+export type SwissLanguage = 'de' | 'fr';
+export const SWISS_PRIVACY_VERSION = 'ch-pilot-2026-12-12';
+// Application activation awaits the paused Cloud database and migration.
+export const SWISS_APPLICATIONS_ENABLED = false;
+export const swissLanguage = (pathname: string): SwissLanguage => pathname.startsWith('/suisse') ? 'fr' : 'de';
+export const swissPath = (language: SwissLanguage, privacy = false) => `${language === 'fr' ? '/suisse' : '/schweiz'}${privacy ? '/privacy' : ''}`;
+export const isSwissPath = (pathname: string) => /^\/(schweiz|suisse)(\/|$)/.test(pathname);
+export const SWISS_POLICY = { minimumReportGroup: 10, employerIndividualAccess: false, employeeCollectionEnabled: false, automaticEmploymentDecisions: false } as const;
+export const cantons = ['AG','AI','AR','BE','BL','BS','FR','GE','GL','GR','JU','LU','NE','NW','OW','SG','SH','SO','SZ','TG','TI','UR','VD','VS','ZG','ZH'] as const;
+export const swissApplicationSchema = z.object({
+ company_name: z.string().trim().min(2).max(160), contact_name: z.string().trim().min(2).max(120),
+ email: z.string().trim().email().max(254), canton: z.enum(cantons),
+ company_size: z.enum(['1-19','20-49','50-249','250+']), language: z.enum(['de','fr']),
+ consent: z.literal(true), privacy_version: z.literal(SWISS_PRIVACY_VERSION),
+});

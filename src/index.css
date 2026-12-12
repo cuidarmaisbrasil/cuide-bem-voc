@@ -205,3 +205,9 @@
   .reveal-left { opacity: 0; transform: translateX(-32px); transition: opacity 0.9s ease-out, transform 0.9s ease-out; }
   .reveal-left.is-visible { opacity: 1; transform: translateX(0); }
 }
+
+/* Swiss program: restrained editorial treatment, existing brand tokens. */
+.swiss-program { --swiss-hero-foreground: 0 0% 100%; --swiss-hero-shade: 200 38% 12%; letter-spacing: 0; }
+.swiss-program h1, .swiss-program h2, .swiss-program h3 { letter-spacing: 0; overflow-wrap: anywhere; }
+.swiss-hero { color: hsl(var(--swiss-hero-foreground)); }
+.swiss-hero-overlay { background: hsl(var(--swiss-hero-shade) / 0.78); }

@@ -2,6 +2,7 @@ import { forwardRef } from "react";
 import { Link } from "react-router-dom";
 import {
   Heart,
+  Globe2,
   Briefcase,
   BookOpen,
   HelpCircle,
@@ -35,6 +36,7 @@ const TRABALHO_LINKS: FooterLink[] = [
   { to: "/trabalho/login", label: "Acesso da empresa", icon: LayoutDashboard },
   { to: "/trabalho/faq", label: "Dúvidas frequentes", icon: HelpCircle },
   { to: "/trabalho/parceiros", label: "Parceiros SST", icon: Handshake },
+  { to: "/schweiz", label: "Schweiz / Suisse", icon: Globe2 },
 ];
 
 const TRABALHO_LEGAL: FooterLink[] = [
@@ -85,6 +87,7 @@ export const SiteFooter = forwardRef<HTMLElement, {
               <li key={l.to}>
                 <Link
                   to={l.to}
+                  reloadDocument={l.to === "/schweiz"}
                   className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-smooth"
                 >
                   <l.icon className="h-3.5 w-3.5 text-primary" />
@@ -102,6 +105,7 @@ export const SiteFooter = forwardRef<HTMLElement, {
               <li key={l.to}>
                 <Link
                   to={l.to}
+                  reloadDocument={l.to === "/schweiz"}
                   className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-smooth"
                 >
                   <l.icon className="h-3.5 w-3.5 text-primary" />

@@ -1,6 +1,7 @@
 // Tracks browser sessions so we can compute real avg session duration.
 // Heartbeats every 30s while the tab is visible; emits a final beat on
 // visibility change for accurate end times.
+import { isSwissPath } from "@/lib/swissProgram";
 import { supabase } from "@/integrations/supabase/client";
 import { getAttribution } from "@/lib/attribution";
 
@@ -22,6 +23,7 @@ function getOrCreateSessionId(): string {
 let started = false;
 
 async function ping(event: "start" | "heartbeat") {
+  if (isSwissPath(window.location.pathname)) return;
   try {
     await supabase.functions.invoke("track-session", {
       body: {

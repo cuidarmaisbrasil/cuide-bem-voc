@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import {
   Menu,
+  Globe2,
   Heart,
   Briefcase,
   BookOpen,
@@ -41,6 +42,7 @@ const TRABALHO_NAV: NavItem[] = [
   { to: "/trabalho/parceiros", label: "Parceiros", icon: Handshake },
   { to: "/trabalho/termos", label: "Termos", icon: FileText },
   { to: "/trabalho/contato", label: "Contato", icon: Mail },
+  { to: "/schweiz", label: "Schweiz / Suisse", icon: Globe2, external: true },
 ];
 
 interface SiteHeaderProps {
@@ -88,11 +90,12 @@ export const SiteHeader = ({ variant = "brasil", onSignOut, onBrandClick }: Site
         )}
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1" aria-label="Navegação principal">
+        <nav className="hidden xl:flex items-center gap-1" aria-label="Navegação principal">
           {items.map((item) => (
             <Link
               key={item.to}
               to={item.to}
+              reloadDocument={item.external}
               className={cn(
                 "flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition-smooth",
                 isActive(item.to)
@@ -125,7 +128,7 @@ export const SiteHeader = ({ variant = "brasil", onSignOut, onBrandClick }: Site
           {/* Mobile menu */}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu">
+              <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Abrir menu">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
@@ -137,6 +140,7 @@ export const SiteHeader = ({ variant = "brasil", onSignOut, onBrandClick }: Site
                   <Link
                     key={item.to}
                     to={item.to}
+                    reloadDocument={item.external}
                     onClick={() => setOpen(false)}
                     className={cn(
                       "flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition-smooth",
