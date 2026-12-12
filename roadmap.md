@@ -10,3 +10,4 @@
 - [x] Validar navegação, privacidade e download da lista em 390, 768 e 1280 px, sem erros ou rastreamento nas páginas suíças.
 - [ ] Ativar pedidos de piloto e verificar envio/leitura administrativa — bloqueado: Lovable Cloud pausado; aplicar .lovable/pending/swiss_program_requests.sql quando disponível.
 - [ ] Liberar coleta de colaboradores — bloqueado: revisão jurídica local, instrumentos validados, países de armazenamento/transferências, contratos e prazos de exclusão ainda não confirmados.
+- [ ] Connect a separate Swiss domain and direct visitors in Switzerland to it — awaiting the owner's exact domain and ownership; verify privacy-preserving country routing and prevent primary-domain redirects back to Brazil.
