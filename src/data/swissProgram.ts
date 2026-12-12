@@ -1,4 +1,5 @@
 import type { SwissLanguage } from '@/lib/swissProgram';
+export const SWISS_BRAND_LABEL = 'Cuidar+ Schweiz / Suisse';
 export const swissSources = [
  { title: 'ArG / LTr · Art. 6', url: 'https://www.fedlex.admin.ch/eli/cc/1966/57_57_57/' },
  { title: 'ArGV 3 / OLT 3 · Art. 2', url: 'https://www.fedlex.admin.ch/eli/cc/1993/2553_2553_2553/' },
@@ -8,7 +9,7 @@ export const swissSources = [
 export const swissContent = {
  de: {
  region: 'Schweiz', nav: ['Programm', 'Rechtsgrundlagen', 'Datenschutz', 'Pilotprojekt'],
- eyebrow: 'Psychosoziale Prävention · Schweizer Unternehmen', title: 'Cuidar+ Trabalho', subtitle: 'Gesunde Arbeit. Gemeinsam gestalten.',
+ eyebrow: 'Psychosoziale Prävention · Schweizer Unternehmen', title: 'Cuidar+ Schweiz', subtitle: 'Gesunde Arbeit. Gemeinsam gestalten.',
  intro: 'Psychosoziale Belastungen verstehen, Mitarbeitende einbeziehen und konkrete Verbesserungen im Arbeitsalltag planen.',
  cta: 'Pilotprojekt besprechen', secondary: 'Programm entdecken', status: 'Schweizer Pilotprogramm · in Vorbereitung',
  scope: 'Unterstützung für den psychosozialen Gesundheitsschutz – keine Konformitätsbescheinigung, keine medizinische Diagnose.',
@@ -39,7 +40,7 @@ export const swissContent = {
  paused: 'Anfragen über dieses Formular sind vorübergehend nicht verfügbar. Es werden keine Daten gespeichert. Sie können stattdessen ein Gespräch vereinbaren.', meeting: 'Gespräch vereinbaren', price: 'Angebot in CHF nach Klärung von Umfang und Aufwand. Keine Übernahme brasilianischer Preise oder Renditeversprechen.',
  privacyLink: 'Datenschutzhinweis', back: 'Zum Programm', footer: 'Ein eigenständiges Schweizer Programm von Gama Solutions · Brasilien. Keine Schweizer Niederlassung oder Zertifizierung wird behauptet.',
  noticeTitle: 'Datenschutzhinweis für Pilotanfragen', notice: [
- ['Wer und wofür?', 'Gama Solutions (CNPJ 52.115.028/0001-78), Anbieter von Cuidar+ Trabalho in Brasilien, bearbeitet Ihre geschäftlichen Kontaktdaten zur Beantwortung Ihrer Pilotanfrage. Kontakt für Datenschutzanfragen: comercial@cuidarmaisbrasil.life.'],
+ ['Wer und wofür?', 'Gama Solutions (CNPJ 52.115.028/0001-78), Betreiber von Cuidar+ Schweiz mit Sitz in Brasilien, bearbeitet Ihre geschäftlichen Kontaktdaten zur Beantwortung Ihrer Pilotanfrage. Kontakt für Datenschutzanfragen: comercial@cuidarmaisbrasil.life.'],
  ['Welche Daten?', 'Unternehmen, Kontaktname, geschäftliche E-Mail, Kanton, Unternehmensgrösse, Sprache und dokumentierte Zustimmung. Bitte keine Gesundheitsdaten oder Mitarbeitendenlisten übermitteln.'],
  ['Empfänger und Speicherort', 'Zugriff erhalten nur autorisierte Administratoren. Das Formular ist bis zur Wiederherstellung des Dienstes und Prüfung der Bearbeitungs- und Transferbedingungen deaktiviert. Speicherstaaten und Unterauftragnehmer werden vor Aktivierung offengelegt; Schweizer Datenhaltung wird nicht zugesichert.'],
  ['Aufbewahrung und Ihre Rechte', 'Die verbindliche Löschfrist wird vor Formularaktivierung festgelegt. Sie können Auskunft, Berichtigung und, im gesetzlich vorgesehenen Umfang, Löschung verlangen sowie Ihre Zustimmung zur Kontaktaufnahme widerrufen. Wenden Sie sich an die oben genannte Kontaktadresse.'],
@@ -49,7 +50,7 @@ export const swissContent = {
  },
  fr: {
  region: 'Suisse', nav: ['Programme', 'Cadre légal', 'Protection des données', 'Projet pilote'],
- eyebrow: 'Prévention psychosociale · Entreprises suisses', title: 'Cuidar+ Trabalho', subtitle: 'Un travail sain. À construire ensemble.',
+ eyebrow: 'Prévention psychosociale · Entreprises suisses', title: 'Cuidar+ Suisse', subtitle: 'Un travail sain. À construire ensemble.',
  intro: 'Comprendre les contraintes psychosociales, associer le personnel et planifier des améliorations concrètes dans le travail quotidien.', cta: 'Discuter du projet pilote', secondary: 'Découvrir le programme', status: 'Programme pilote suisse · en préparation',
  scope: 'Un appui à la protection de la santé psychosociale – ni certificat de conformité, ni diagnostic médical.',
  heading: 'De l’écoute à l’action, un parcours clair.', cycle: 'Cycle de 90 jours proposé · pas un délai légal',
@@ -77,7 +78,7 @@ export const swissContent = {
  paused: 'Les demandes via ce formulaire sont temporairement indisponibles. Aucune donnée n’est enregistrée. Vous pouvez prendre rendez-vous pour en discuter.', meeting: 'Prendre rendez-vous', price: 'Offre en CHF après définition du périmètre et des coûts. Aucun tarif brésilien ni promesse de rentabilité ne sont transposés.',
  privacyLink: 'Notice de confidentialité', back: 'Retour au programme', footer: 'Un programme suisse distinct de Gama Solutions · Brésil. Aucune implantation suisse ni certification n’est revendiquée.',
  noticeTitle: 'Confidentialité des demandes de projet pilote', notice: [
- ['Qui et pourquoi ?', 'Gama Solutions (CNPJ 52.115.028/0001-78), fournisseur de Cuidar+ Trabalho au Brésil, traite vos coordonnées professionnelles pour répondre à votre demande. Contact pour vos demandes de protection des données : comercial@cuidarmaisbrasil.life.'],
+ ['Qui et pourquoi ?', 'Gama Solutions (CNPJ 52.115.028/0001-78), exploitant de Cuidar+ Suisse établi au Brésil, traite vos coordonnées professionnelles pour répondre à votre demande. Contact pour vos demandes de protection des données : comercial@cuidarmaisbrasil.life.'],
  ['Quelles données ?', 'Entreprise, nom de contact, e-mail professionnel, canton, taille, langue et accord documenté. Ne transmettez aucune donnée de santé ni liste de personnel.'],
  ['Destinataires et stockage', 'Seuls les administrateurs autorisés ont accès aux demandes. Le formulaire reste désactivé jusqu’au rétablissement du service et à la vérification des conditions de traitement et de transfert. Les pays de stockage et sous-traitants seront indiqués avant activation ; aucun hébergement suisse n’est garanti.'],
  ['Conservation et droits', 'Le délai de suppression sera défini avant activation du formulaire. Vous pouvez demander l’accès, la rectification et, dans les limites légales, la suppression, ainsi que retirer votre accord à la prise de contact. Utilisez l’adresse ci-dessus.'],

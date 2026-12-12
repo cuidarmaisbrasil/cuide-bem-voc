@@ -1,5 +1,6 @@
 import { forwardRef } from "react";
 import { Link } from "react-router-dom";
+import { SWISS_BRAND_LABEL } from "@/data/swissProgram";
 import {
   Heart,
   Globe2,
@@ -36,7 +37,7 @@ const TRABALHO_LINKS: FooterLink[] = [
   { to: "/trabalho/login", label: "Acesso da empresa", icon: LayoutDashboard },
   { to: "/trabalho/faq", label: "Dúvidas frequentes", icon: HelpCircle },
   { to: "/trabalho/parceiros", label: "Parceiros SST", icon: Handshake },
-  { to: "/schweiz", label: "Schweiz / Suisse", icon: Globe2 },
+  { to: "/schweiz", label: SWISS_BRAND_LABEL, icon: Globe2 },
 ];
 
 const TRABALHO_LEGAL: FooterLink[] = [

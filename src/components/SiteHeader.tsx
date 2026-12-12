@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { SWISS_BRAND_LABEL } from "@/data/swissProgram";
 
 export type SiteHeaderVariant = "brasil" | "trabalho";
 
@@ -42,7 +43,7 @@ const TRABALHO_NAV: NavItem[] = [
   { to: "/trabalho/parceiros", label: "Parceiros", icon: Handshake },
   { to: "/trabalho/termos", label: "Termos", icon: FileText },
   { to: "/trabalho/contato", label: "Contato", icon: Mail },
-  { to: "/schweiz", label: "Schweiz / Suisse", icon: Globe2, external: true },
+  { to: "/schweiz", label: SWISS_BRAND_LABEL, icon: Globe2, external: true },
 ];
 
 interface SiteHeaderProps {

@@ -30,7 +30,7 @@ export default function SwissProgram() {
   const oldCanonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   const oldHref = oldCanonical?.href;
   document.documentElement.lang = language === 'de' ? 'de-CH' : 'fr-CH';
-  document.title = `${privacy ? t.noticeTitle : 'Cuidar+ Trabalho'} · ${t.region}`;
+  document.title = privacy ? `${t.noticeTitle} · ${t.title}` : t.title;
   if (meta) meta.content = t.intro;
   if (oldCanonical) oldCanonical.href = `${window.location.origin}${pathname}`;
   const saved: Array<{ node: HTMLMetaElement; value: string }> = [];
@@ -50,7 +50,7 @@ export default function SwissProgram() {
   catch { setFeedback(t.error); } finally { setBusy(false); }
  };
  const download = () => {
-  const text = [t.readinessTitle, t.readinessIntro, '', ...t.checks.map((item, i) => `${checked[i] ? '[x]' : '[ ]'} ${item}`), '', t.scope, ...swissSources.map(s => `${s.title}: ${s.url}${language}`)].join('\n');
+  const text = [t.title, t.readinessTitle, t.readinessIntro, '', ...t.checks.map((item, i) => `${checked[i] ? '[x]' : '[ ]'} ${item}`), '', t.scope, ...swissSources.map(s => `${s.title}: ${s.url}${language}`)].join('\n');
   const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
   const anchor = document.createElement('a'); anchor.href = url; anchor.download = `cuidar-swiss-readiness-${language}.txt`; anchor.click(); URL.revokeObjectURL(url);
  };
@@ -59,7 +59,7 @@ export default function SwissProgram() {
  <div className="swiss-program min-h-screen bg-background text-foreground">
   <header className="border-b border-border bg-background sticky top-0 z-40">
    <div className="mx-auto max-w-7xl px-5 sm:px-8 py-4 flex justify-between items-center gap-3">
-    <Link to={swissPath(language)} className="flex items-center gap-3 min-w-0"><Globe2 className="h-6 w-6 text-primary shrink-0" /><span className="font-semibold text-sm sm:text-lg">Cuidar+ Trabalho <span className="block text-xs font-normal text-muted-foreground">{t.region}</span></span></Link>
+    <Link to={swissPath(language)} className="flex items-center gap-3 min-w-0"><Globe2 className="h-6 w-6 text-primary shrink-0" /><span className="font-semibold text-sm sm:text-lg">{t.title}</span></Link>
     <nav className="hidden lg:flex gap-5 text-sm" aria-label={language === 'de' ? 'Navigation' : 'Navigation principale'}>{t.nav.map((item, i) => <a key={item} className="hover:text-primary" href={`${swissPath(language)}#${['program','legal','protection','pilot'][i]}`}>{item}</a>)}</nav>
     <div className="flex items-center gap-1 shrink-0" aria-label={language === 'de' ? 'Sprache' : 'Langue'}>{(['de','fr'] as const).map(lang => <Button key={lang} size="sm" variant={language === lang ? 'secondary' : 'ghost'} asChild><Link to={swissPath(lang, privacy)} aria-current={language === lang ? 'page' : undefined} lang={lang}>{lang === 'de' ? 'DE' : 'FR'}</Link></Button>)}</div>
    </div>
@@ -108,6 +108,6 @@ export default function SwissProgram() {
   </>}
   <section className="border-t border-border"><div className="mx-auto max-w-7xl px-5 sm:px-8 py-8"><h2 className="text-lg mb-4">{t.sources}</h2><div className="flex flex-wrap gap-x-6 gap-y-3">{swissSources.map(source => <a key={source.title} href={`${source.url}${language}`} rel="noopener noreferrer" target="_blank" className="text-sm text-primary underline underline-offset-4 inline-flex items-center gap-2">{source.title}<ExternalLink className="h-3 w-3" /></a>)}<a href={language === 'de' ? 'https://www.seco.admin.ch/de/psy-at-work' : 'https://www.seco.admin.ch/fr/sante-et-contraintes-au-travail'} target="_blank" rel="noopener noreferrer" className="text-sm text-primary underline underline-offset-4">SECO</a></div></div></section>
   </main>
-  <footer className="bg-muted border-t border-border"><div className="mx-auto max-w-7xl px-5 sm:px-8 py-8 space-y-5"><div className="flex justify-between gap-5 flex-wrap"><Link to={swissPath(language)} className="font-semibold">Cuidar+ Trabalho · {t.region}</Link><Link to={swissPath(language, true)} className="text-sm text-primary underline">{t.privacyLink}</Link><Link to="/trabalho" reloadDocument className="text-sm text-muted-foreground">Brasil <ArrowRight className="inline h-3 w-3" /></Link></div><p className="text-xs leading-relaxed text-muted-foreground max-w-3xl">{t.footer}</p><p className="text-xs text-muted-foreground">{t.emergency}</p></div></footer>
+  <footer className="bg-muted border-t border-border"><div className="mx-auto max-w-7xl px-5 sm:px-8 py-8 space-y-5"><div className="flex justify-between gap-5 flex-wrap"><Link to={swissPath(language)} className="font-semibold">{t.title}</Link><Link to={swissPath(language, true)} className="text-sm text-primary underline">{t.privacyLink}</Link><Link to="/trabalho" reloadDocument className="text-sm text-muted-foreground">Brasil <ArrowRight className="inline h-3 w-3" /></Link></div><p className="text-xs leading-relaxed text-muted-foreground max-w-3xl">{t.footer}</p><p className="text-xs text-muted-foreground">{t.emergency}</p></div></footer>
  </div>);
 }
