@@ -25,6 +25,7 @@ import { TrabalhoAdmin } from "@/components/admin/TrabalhoAdmin";
 import { WellnessAdmin } from "@/components/admin/WellnessAdmin";
 import { TelemetryAdmin } from "@/components/admin/TelemetryAdmin";
 import { TatRequestsAdmin } from "@/components/admin/TatRequestsAdmin";
+import { SwissProgramAdmin } from "@/components/admin/SwissProgramAdmin";
 import { SampleReportLeadsAdmin } from "@/components/admin/SampleReportLeadsAdmin";
 
 const COLORS = ["hsl(var(--primary))", "hsl(var(--success))", "hsl(var(--warning))", "hsl(var(--destructive))", "hsl(var(--muted-foreground))"];
@@ -700,6 +701,7 @@ const Admin = () => {
               {area === "trabalho" && !readOnly && <TabsTrigger value="trabalho">Cuidar+ Trabalho</TabsTrigger>}
               {area === "trabalho" && !readOnly && <TabsTrigger value="wellness">Programa Preventivo</TabsTrigger>}
               {area === "trabalho" && !readOnly && <TabsTrigger value="sample-leads">Amostras (leads)</TabsTrigger>}
+              {area === "trabalho" && !readOnly && <TabsTrigger value="swiss">Swiss program</TabsTrigger>}
               {area === "trabalho" && !readOnly && <TabsTrigger value="telemetry">Telemetria</TabsTrigger>}
             </TabsList>
           </div>
@@ -1601,6 +1603,8 @@ const Admin = () => {
               <SampleReportLeadsAdmin />
             </TabsContent>
           )}
+
+          {!readOnly && <TabsContent value="swiss" className="space-y-4 pt-4"><SwissProgramAdmin /></TabsContent>}
 
           {!readOnly && (
             <TabsContent value="telemetry" className="space-y-4 pt-4">
