@@ -10,6 +10,7 @@ import { swissContent, swissSources } from '@/data/swissProgram';
 import { cantons, swissLanguage, swissPath, SWISS_PRIVACY_VERSION, SWISS_APPLICATIONS_ENABLED, swissApplicationSchema } from '@/lib/swissProgram';
 import { submitSwissRequest } from '@/lib/swissRequests';
 import heroPhoto from '@/assets/trabalho-hero.jpg';
+import { SwissFreeYearOffer } from '@/components/SwissFreeYearOffer';
 
 export default function SwissProgram() {
  const { pathname } = useLocation();
@@ -96,7 +97,7 @@ export default function SwissProgram() {
     <div><h2 className="text-3xl mb-4">{t.readinessTitle}</h2><p className="text-sm text-muted-foreground mb-6">{t.readinessIntro}</p><div className="space-y-4">{t.checks.map((item, i) => <div key={item} className="flex gap-3 items-start"><Checkbox id={`readiness-${i}`} checked={checked[i]} onCheckedChange={value => setChecked(previous => previous.map((v, j) => j === i ? value === true : v))} /><Label htmlFor={`readiness-${i}`} className="font-normal leading-relaxed cursor-pointer">{item}</Label></div>)}</div><Button onClick={download} className="mt-7" variant="outline"><Download className="mr-2 h-4 w-4" />{t.download}</Button></div>
    </div></section>
    <section id="pilot" className="scroll-mt-36 max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 grid lg:grid-cols-2 gap-10 lg:gap-20">
-    <div><p className="text-sm text-primary mb-3">{t.status}</p><h2 className="text-3xl sm:text-4xl mb-5">{t.formTitle}</h2><p className="text-muted-foreground mb-5 leading-relaxed">{t.formIntro}</p><p className="text-sm text-muted-foreground leading-relaxed mb-6">{t.price}</p>{meeting}</div>
+    <div><SwissFreeYearOffer key={language} language={language} /><p className="text-sm text-primary mb-3">{t.status}</p><h2 className="text-3xl sm:text-4xl mb-5">{t.formTitle}</h2><p className="text-muted-foreground mb-5 leading-relaxed">{t.formIntro}</p>{meeting}</div>
     <div>{!SWISS_APPLICATIONS_ENABLED && <p className="mb-6 p-4 border-l-2 border-primary bg-muted text-sm leading-relaxed" role="status">{t.paused}</p>}
     <form onSubmit={apply} className="space-y-4"><fieldset disabled={!SWISS_APPLICATIONS_ENABLED || busy || sent} className="space-y-4">
      {(['company_name','contact_name','email'] as const).map((key, i) => <div key={key}><Label htmlFor={`swiss-${key}`}>{t.labels[i]} *</Label><Input id={`swiss-${key}`} type={key === 'email' ? 'email' : 'text'} autoComplete={key === 'email' ? 'email' : key === 'contact_name' ? 'name' : 'organization'} required value={form[key]} maxLength={key === 'email' ? 254 : key === 'contact_name' ? 120 : 160} onChange={e => setForm({ ...form, [key]: e.target.value })} /></div>)}

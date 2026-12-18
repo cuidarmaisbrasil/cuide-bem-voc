@@ -3,6 +3,11 @@ export type SwissLanguage = 'de' | 'fr';
 export const SWISS_PRIVACY_VERSION = 'ch-pilot-2026-12-12';
 // Application activation awaits the paused Cloud database and migration.
 export const SWISS_APPLICATIONS_ENABLED = false;
+export const SWISS_FREE_YEAR = { maximumEmployees: 200, durationYears: 1 } as const;
+// Self-check only: never grants access or starts a subscription.
+export function qualifiesForSwissFreeYear(employees: number, locatedInSwitzerland: boolean) {
+ return locatedInSwitzerland && Number.isInteger(employees) && employees >= 1 && employees <= SWISS_FREE_YEAR.maximumEmployees;
+}
 export const swissLanguage = (pathname: string): SwissLanguage => pathname.startsWith('/suisse') ? 'fr' : 'de';
 export const swissPath = (language: SwissLanguage, privacy = false) => `${language === 'fr' ? '/suisse' : '/schweiz'}${privacy ? '/privacy' : ''}`;
 export const isSwissPath = (pathname: string) => /^\/(schweiz|suisse)(\/|$)/.test(pathname);

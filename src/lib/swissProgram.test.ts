@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { isSwissPath, swissPath, swissLanguage, swissApplicationSchema, SWISS_POLICY, SWISS_PRIVACY_VERSION } from './swissProgram';
+import { isSwissPath, swissPath, swissLanguage, swissApplicationSchema, SWISS_POLICY, SWISS_PRIVACY_VERSION, qualifiesForSwissFreeYear } from './swissProgram';
 const valid = { company_name: 'Swiss Pilot AG', contact_name: 'Test Contact', email: 'pilot@example.com', canton: 'ZH', company_size: '50-249', language: 'de', consent: true, privacy_version: SWISS_PRIVACY_VERSION };
 describe('separate Swiss program', () => {
+ it('offers the free year to Swiss companies from 1 through 200 employees inclusive', () => { expect(qualifiesForSwissFreeYear(1, true)).toBe(true); expect(qualifiesForSwissFreeYear(200, true)).toBe(true); expect(qualifiesForSwissFreeYear(201, true)).toBe(false); expect(qualifiesForSwissFreeYear(0, true)).toBe(false); expect(qualifiesForSwissFreeYear(1.5, true)).toBe(false); });
+ it('requires a company located in Switzerland for the free year', () => { expect(qualifiesForSwissFreeYear(200, false)).toBe(false); expect(qualifiesForSwissFreeYear(200, true)).toBe(true); });
  it('routes German and French independently from Brazil', () => { expect(swissPath('de')).toBe('/schweiz'); expect(swissPath('fr')).toBe('/suisse'); expect(swissLanguage('/suisse/privacy')).toBe('fr'); expect(isSwissPath('/trabalho')).toBe(false); expect(isSwissPath('/schweiz')).toBe(true); expect(isSwissPath('/suisse/privacy')).toBe(true); expect(isSwissPath('/schweizer')).toBe(false); });
  it('requires explicit contact agreement', () => { expect(swissApplicationSchema.safeParse(valid).success).toBe(true); expect(swissApplicationSchema.safeParse({ ...valid, consent: false }).success).toBe(false); });
  it('accepts only Swiss cantons and supported program languages', () => { expect(swissApplicationSchema.safeParse({ ...valid, canton: 'SP' }).success).toBe(false); expect(swissApplicationSchema.safeParse({ ...valid, language: 'pt' }).success).toBe(false); expect(swissApplicationSchema.safeParse({ ...valid, language: 'fr', canton: 'GE' }).success).toBe(true); });
