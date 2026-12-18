@@ -1608,6 +1608,49 @@ export type Database = {
         }
         Relationships: []
       }
+      swiss_program_requests: {
+        Row: {
+          canton: string
+          company_name: string
+          company_size: string
+          consent: boolean
+          contact_name: string
+          created_at: string
+          email: string
+          id: string
+          language: string
+          privacy_version: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          canton: string
+          company_name: string
+          company_size: string
+          consent: boolean
+          contact_name: string
+          created_at?: string
+          email: string
+          id?: string
+          language: string
+          privacy_version?: string
+          status?: string
+        }
+        Update: {
+          canton?: string
+          company_name?: string
+          company_size?: string
+          consent?: boolean
+          contact_name?: string
+          created_at?: string
+          email?: string
+          id?: string
+          language?: string
+          privacy_version?: string
+          status?: string
+        }
+        Relationships: []
+      }
       system_alerts: {
         Row: {
           alert_type: string

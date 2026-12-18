@@ -1,3 +1,4 @@
+import { isSwissPath } from "@/lib/swissProgram";
 // Google Analytics 4 helper — wraps gtag with DNT/consent safety.
 // Loaded via tag in index.html with ID G-40SCZSMH9X.
 
@@ -30,7 +31,7 @@ export type GaEventName =
 
 export function gaEvent(name: GaEventName, params: Record<string, unknown> = {}) {
   try {
-    if (typeof window === "undefined" || isDntEnabled()) return;
+    if (typeof window === "undefined" || isSwissPath(window.location.pathname) || isDntEnabled()) return;
     if (typeof window.gtag !== "function") return;
     window.gtag("event", name, params);
   } catch (e) {
@@ -39,8 +40,9 @@ export function gaEvent(name: GaEventName, params: Record<string, unknown> = {})
 }
 
 export function gaPageView(path: string, title?: string) {
+  if (isSwissPath(path)) return;
   try {
-    if (typeof window === "undefined" || isDntEnabled()) return;
+    if (typeof window === "undefined" || isSwissPath(window.location.pathname) || isDntEnabled()) return;
     if (typeof window.gtag !== "function") return;
     window.gtag("event", "page_view", {
       page_path: path,

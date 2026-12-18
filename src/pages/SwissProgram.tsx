@@ -10,6 +10,7 @@ import { swissContent, swissSources } from '@/data/swissProgram';
 import { cantons, swissLanguage, swissPath, SWISS_PRIVACY_VERSION, SWISS_APPLICATIONS_ENABLED, swissApplicationSchema } from '@/lib/swissProgram';
 import { submitSwissRequest } from '@/lib/swissRequests';
 import heroPhoto from '@/assets/trabalho-hero.jpg';
+import { SwissReadiness } from '@/components/SwissReadiness';
 import { SwissFreeYearOffer } from '@/components/SwissFreeYearOffer';
 
 export default function SwissProgram() {
@@ -70,6 +71,7 @@ export default function SwissProgram() {
   {privacy ? <article className="mx-auto max-w-3xl px-5 sm:px-8 py-12">
    <Button variant="ghost" asChild className="mb-6"><Link to={swissPath(language)}><ArrowLeft className="mr-2 h-4 w-4" />{t.back}</Link></Button>
    <h1 className="text-3xl sm:text-4xl leading-tight mb-4">{t.noticeTitle}</h1><p className="text-sm text-muted-foreground mb-8">{SWISS_PRIVACY_VERSION}</p>
+   <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer" className="text-sm text-primary underline">Lovable · {t.privacyLink}</a>
    {t.notice.map(([title, body]) => <section key={title} className="py-6 border-t border-border"><h2 className="text-xl mb-3">{title}</h2><p className="text-muted-foreground leading-relaxed">{body}</p></section>)}
   </article> : <>
    <section className="relative swiss-hero min-h-[560px] sm:min-h-[620px] flex items-center overflow-hidden">
@@ -96,6 +98,7 @@ export default function SwissProgram() {
    <section className="bg-secondary border-y border-border"><div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 grid lg:grid-cols-2 gap-12"><div><h2 className="text-3xl mb-4">{t.reportTitle}</h2><p className="text-sm text-muted-foreground mb-6">{t.reportIntro}</p><ol className="space-y-0">{t.report.map((item, i) => <li key={item} className="border-t border-border py-4 flex gap-4"><span className="font-mono text-primary text-sm">0{i + 1}</span><span>{item}</span></li>)}</ol></div>
     <div><h2 className="text-3xl mb-4">{t.readinessTitle}</h2><p className="text-sm text-muted-foreground mb-6">{t.readinessIntro}</p><div className="space-y-4">{t.checks.map((item, i) => <div key={item} className="flex gap-3 items-start"><Checkbox id={`readiness-${i}`} checked={checked[i]} onCheckedChange={value => setChecked(previous => previous.map((v, j) => j === i ? value === true : v))} /><Label htmlFor={`readiness-${i}`} className="font-normal leading-relaxed cursor-pointer">{item}</Label></div>)}</div><Button onClick={download} className="mt-7" variant="outline"><Download className="mr-2 h-4 w-4" />{t.download}</Button></div>
    </div></section>
+   <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10"><SwissReadiness language={language} /></div>
    <section id="pilot" className="scroll-mt-36 max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 grid lg:grid-cols-2 gap-10 lg:gap-20">
     <div><SwissFreeYearOffer key={language} language={language} /><p className="text-sm text-primary mb-3">{t.status}</p><h2 className="text-3xl sm:text-4xl mb-5">{t.formTitle}</h2><p className="text-muted-foreground mb-5 leading-relaxed">{t.formIntro}</p>{meeting}</div>
     <div>{!SWISS_APPLICATIONS_ENABLED && <p className="mb-6 p-4 border-l-2 border-primary bg-muted text-sm leading-relaxed" role="status">{t.paused}</p>}

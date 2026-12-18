@@ -1,3 +1,4 @@
+import { isSwissPath } from "@/lib/swissProgram";
 import { supabase } from "@/integrations/supabase/client";
 import { gaEvent } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
@@ -49,6 +50,7 @@ function mirrorToGa(event: TrackPayload) {
 }
 
 export async function track(event: TrackPayload) {
+  if (typeof window !== "undefined" && isSwissPath(window.location.pathname)) return;
   mirrorToGa(event);
   try {
     const attribution = getAttribution();

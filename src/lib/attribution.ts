@@ -1,3 +1,4 @@
+import { isSwissPath } from "@/lib/swissProgram";
 // Captures UTM parameters and referrer once per session and persists them in
 // sessionStorage so every tracking event can be attributed to its origin
 // (Instagram, Google Ads, partnership, etc.).
@@ -28,7 +29,7 @@ function clean(v: string | null | undefined): string | null {
 }
 
 export function captureAttribution(): Attribution {
-  if (typeof window === "undefined") return {};
+  if (typeof window === "undefined" || isSwissPath(window.location.pathname)) return {};
   try {
     const existing = sessionStorage.getItem(KEY);
     if (existing) return JSON.parse(existing);
@@ -67,7 +68,7 @@ export function captureAttribution(): Attribution {
 }
 
 export function getAttribution(): Attribution {
-  if (typeof window === "undefined") return {};
+  if (typeof window === "undefined" || isSwissPath(window.location.pathname)) return {};
   try {
     const existing = sessionStorage.getItem(KEY);
     if (existing) return JSON.parse(existing);
